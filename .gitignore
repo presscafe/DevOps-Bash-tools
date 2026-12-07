@@ -81,6 +81,9 @@
 .activator/
 .adobe
 .agent.env
+.aider.chat.history.md
+.aider.input.history
+.aider.tags.cache.v4/
 .aliaslists
 .android/
 .anyconnect
