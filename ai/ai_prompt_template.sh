@@ -109,7 +109,10 @@ find_filepath(){
         result="$(
             # silence some \$PATH we might not have permission to read eg. /usr/sbin
             find "$dir" -maxdepth 2 -type f -iname "*${search_term}*" 2>/dev/null |
+            sort |
             head -n 1 || :
+            # the sort here both ensures predictability as well as sorts '.bak.*' files lower
+            # so we get the main file and not a '.bak' or similar file passed to the AI agent
         )"
         if ! is_blank "$result"; then
             readlink -f "$result"
@@ -150,7 +153,7 @@ file_basenames=()
 
 if [ $# -gt 0 ]; then
     for arg; do
-        timestamp "Looking for template matching search term: *${arg}*"
+        timestamp "Looking for file matching search term: *${arg}*"
         filepath="$(find_filepath "$arg" "${filename_locations[@]}" "${paths[@]}")"
         timestamp "Found file path: $filepath"
         quoted_filepaths+=( "\"$filepath\"" )
@@ -182,4 +185,6 @@ tee /dev/stderr |
 echo >&2
 echo >&2
 
-timestamp "AI prompt copied to clipboard"
+timestamp "AI prompt copied to clipboard for"
+timestamp "Template: $template"
+timestamp "Files: ${quoted_filepaths[*]}"

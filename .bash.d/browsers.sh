@@ -29,12 +29,16 @@ DEFAULT_SEARCH="https://google.com"
 browser(){
     if [ -n "${BROWSER:-}" ]; then
         "$BROWSER" "${*:-"$DEFAULT_SEARCH"}"
-    elif is_mac; then
-        open "${*:-"$DEFAULT_SEARCH"}"
-    else  # assume Linux
-        xdg-open "${*:-"$DEFAULT_SEARCH"}"
-        return 1
+    else
+        "$bash_tools/bin/open.sh" "${*:-$DEFAULT_SEARCH}"
     fi
+    # handled better in open.sh now
+    #elif is_mac; then
+    #    open "${*:-"$DEFAULT_SEARCH"}"
+    #else  # assume Linux
+    #    xdg-open "${*:-"$DEFAULT_SEARCH"}"
+    #    return 1
+    #fi
 }
 
 #browse(){
@@ -75,8 +79,12 @@ chrome(){
     #fi
 }
 
-ff(){
+firefox(){
     "$bash_tools/internet/firefox.sh" "$@"
+}
+
+ff(){
+    firefox "$@"
     # duplicate logic, not as good as the script, just enforce script offload
     #if [ -x "$bash_tools/internet/firefox.sh" ]; then
     #    "$bash_tools/internet/firefox.sh" "$@"
